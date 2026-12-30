@@ -35,7 +35,7 @@
             <a href="~/Pages/Clients/PatientRegister.aspx" runat="server">Add Patient</a>
             <a href="~/Pages/EMR/MedicalRecordTimeline.aspx" runat="server">EMR Timeline</a>
             <a href="~/Pages/EMR/ExamCharts.aspx" runat="server">Eye / Body / Dental Charts</a>
-               <a href="~/Pages/Billing/GoodsServicesMaster.aspx" runat="server">Goods &amp; Services Master</a>
+            <a href="~/Pages/Billing/GoodsServicesMaster.aspx" runat="server">Goods &amp; Services Master</a>
             <a href="~/Pages/Billing/PlanBuilder.aspx" runat="server">Plan Builder (GST)</a>
             <a href="~/Pages/Billing/OpenInvoicesPayments.aspx" runat="server">Open Invoices &amp; Credits</a>
             <a href="~/Pages/Appointments/AppointmentView.aspx" runat="server">Appointments</a>
@@ -47,8 +47,10 @@
             <a href="~/Pages/Admissions/InPatientForm.aspx" runat="server">In-Patient Form (30m)</a>
             <a href="~/Pages/Referrals/ReferralHospital.aspx" runat="server">Referral Hospital</a>
             <a href="~/Pages/Admin/ConfigureRoles.aspx" runat="server">Configure Roles</a>
+            <a href="~/Pages/Admin/StaffManagement.aspx" runat="server">Staff &amp; Login Accounts</a>
+            <a href="~/Pages/Admin/UserClinicMapping.aspx" runat="server">Branch Access Mapping</a>
             <a href="~/Pages/SaaS/MySubscription.aspx" runat="server">My Subscription &amp; Branches</a>
-<%--            <asp:HyperLink ID="lnkSaasAdmin" runat="server" NavigateUrl="~/Pages/SaaS/SuperAdminConsole.aspx" Visible="false" Text="SaaS Platform Admin" />--%>
+            <asp:HyperLink ID="lnkSaasAdmin" runat="server" NavigateUrl="~/Pages/SaaS/SuperAdminConsole.aspx" Visible="false" Text="SaaS Platform Admin" />
             <a href="~/Pages/Dashboard/ExecutiveDashboard.aspx" runat="server">KPI Dashboard</a>
         </aside>
 

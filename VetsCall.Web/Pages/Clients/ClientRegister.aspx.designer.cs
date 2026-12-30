@@ -169,11 +169,51 @@ namespace VetsCall.Web.Pages.Clients
         protected global::System.Web.UI.WebControls.CheckBox chkGenerateInternal;
 
         /// <summary>
+        /// chkCreatePortalLogin control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkCreatePortalLogin;
+
+        /// <summary>
+        /// txtPortalUsername control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtPortalUsername;
+
+        /// <summary>
+        /// txtPortalPassword control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtPortalPassword;
+
+        /// <summary>
         /// btnSaveClient control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveClient;
+
+        /// <summary>
+        /// pnlPortalCred control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlPortalCred;
+
+        /// <summary>
+        /// litPortalCred control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPortalCred;
     }
 }

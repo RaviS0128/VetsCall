@@ -45,9 +45,19 @@
                     <asp:CheckBox ID="chkGenerateInternal" runat="server" Text="Generate Internal Email" />
                 </div>
             </div>
+            <div class="vc-field vc-col-2" style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:10px;">
+                <asp:CheckBox ID="chkCreatePortalLogin" runat="server" Checked="true" Text="Create Pet Owner Portal Login (/Portal/MyPets.aspx)" />
+                <div style="display:flex;gap:10px;margin-top:8px;">
+                    <asp:TextBox ID="txtPortalUsername" runat="server" CssClass="vc-input" placeholder="Username (blank = Phone/Email)" />
+                    <asp:TextBox ID="txtPortalPassword" runat="server" TextMode="Password" CssClass="vc-input" placeholder="Password (blank = Auto)" />
+                </div>
+            </div>
         </div>
         <div style="margin-top:16px;text-align:right;">
-            <asp:Button ID="btnSaveClient" runat="server" Text="Save Client & Pin to Dashboard" CssClass="btn-primary" OnClick="btnSaveClient_Click" />
+            <asp:Button ID="btnSaveClient" runat="server" Text="Save Client &amp; Pin to Dashboard" CssClass="btn-primary" OnClick="btnSaveClient_Click" />
         </div>
+        <asp:Panel ID="pnlPortalCred" runat="server" Visible="false" style="margin-top:14px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;padding:12px;">
+            <asp:Literal ID="litPortalCred" runat="server" />
+        </asp:Panel>
     </div>
 </asp:Content>

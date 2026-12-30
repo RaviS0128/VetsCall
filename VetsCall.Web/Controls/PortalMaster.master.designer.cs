@@ -9,6 +9,38 @@ namespace VetsCall.Web.Controls
     public partial class PortalMaster
     {
         /// <summary>
+        /// form1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
+
+        /// <summary>
+        /// imgPortalLogo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgPortalLogo;
+
+        /// <summary>
+        /// litPortalBrand control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPortalBrand;
+
+        /// <summary>
+        /// lnkPortalLogout control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton lnkPortalLogout;
+
+        /// <summary>
         /// PortalContent control.
         /// </summary>
         /// <remarks>

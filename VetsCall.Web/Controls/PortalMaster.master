@@ -1,5 +1,29 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="PortalMaster.master.cs" Inherits="VetsCall.Web.Controls.PortalMaster" %>
-<!DOCTYPE html><html><head><title>Vets Call Client Portal</title><link rel="stylesheet" href="/Content/vetscall.css" /></head>
-<body><form runat="server"><header class="vc-topbar"><strong>Vets Call — Pet Owner Portal</strong>
-<nav style="display:flex;gap:14px;"><a href="/Portal/MyPets.aspx">My Pets</a><a href="/Portal/BookAppointment.aspx">Book Visit</a><a href="/Portal/MyInvoices.aspx">Invoices</a><a href="/Portal/PreVisitHistory.aspx">Pre-Visit Form</a></nav></header>
-<main style="max-width:1024px;margin:20px auto;padding:0 16px;"><asp:ContentPlaceHolder ID="PortalContent" runat="server" /></main></form></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Pet Owner Portal — Vets Call</title>
+    <link rel="stylesheet" href="/Content/vetscall.css" />
+</head>
+<body>
+<form id="form1" runat="server">
+    <header class="vc-topbar">
+        <div style="display:flex;align-items:center;gap:8px;">
+            <asp:Image ID="imgPortalLogo" runat="server" Visible="false" style="height:28px;width:auto;max-width:60px;object-fit:contain;" />
+            <strong><asp:Literal ID="litPortalBrand" runat="server" Text="Vets Call — Pet Owner Portal" /></strong>
+        </div>
+        <nav style="display:flex;gap:14px;align-items:center;">
+            <a href="/Portal/MyPets.aspx">My Pets</a>
+            <a href="/Portal/BookAppointment.aspx">Book Visit</a>
+            <a href="/Portal/MyInvoices.aspx">Invoices</a>
+            <a href="/Portal/PreVisitHistory.aspx">Pre-Visit Form</a>
+            <asp:LinkButton ID="lnkPortalLogout" runat="server" Text="Logout" OnClick="lnkPortalLogout_Click" style="color:#b91c1c;font-weight:600;" />
+        </nav>
+    </header>
+    <main style="max-width:1024px;margin:20px auto;padding:0 16px;">
+        <asp:ContentPlaceHolder ID="PortalContent" runat="server" />
+    </main>
+</form>
+</body>
+</html>

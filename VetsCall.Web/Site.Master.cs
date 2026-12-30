@@ -31,7 +31,7 @@ namespace VetsCall.Web
                 imgTenantLogo.Visible = false;
             }
 
-            //lnkSaasAdmin.Visible = Convert.ToBoolean(Session["IsPlatformAdmin"] ?? false);
+            lnkSaasAdmin.Visible = Convert.ToBoolean(Session["IsPlatformAdmin"] ?? false);
 
             if (!IsPostBack)
             {

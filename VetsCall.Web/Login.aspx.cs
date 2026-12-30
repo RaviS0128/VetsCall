@@ -77,7 +77,7 @@ namespace VetsCall.Web
                 Response.Redirect("~/Pages/Home/MessageBoard.aspx", false);
             else
             {
-                Session["PortalClientID"] = row["ClientID"] == DBNull.Value ? 0 : Convert.ToInt32(row["ClientID"]);
+                Session["ClientPortalID"] = row["ClientID"] == DBNull.Value ? 0 : Convert.ToInt32(row["ClientID"]);
                 Response.Redirect("~/Portal/MyPets.aspx", false);
             }
         }

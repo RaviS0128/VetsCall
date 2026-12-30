@@ -19,7 +19,19 @@ namespace VetsCall.Web.Pages.Billing
         }
         protected void btnSell_Click(object sender, EventArgs e)
         {
-            new OtcPosService().CompleteQuickSale(CurrentClinicId, Convert.ToInt32(ddlGoods.SelectedValue), Convert.ToDecimal(txtQty.Text), "OTC-" + DateTime.UtcNow.Ticks, CurrentUserId);
+            int itemId;
+            if (!int.TryParse(ddlGoods.SelectedValue, out itemId) || itemId <= 0)
+            {
+                litStatus.Text = "<div class='vc-alert-err'>No product selected. Please add goods in Goods &amp; Services Master first.</div>";
+                return;
+            }
+            decimal qty;
+            if (!decimal.TryParse(txtQty.Text, out qty) || qty <= 0)
+            {
+                litStatus.Text = "<div class='vc-alert-err'>Enter a valid positive quantity.</div>";
+                return;
+            }
+            new OtcPosService().CompleteQuickSale(CurrentClinicId, itemId, qty, "OTC-" + DateTime.UtcNow.Ticks, CurrentUserId);
             litStatus.Text = "<div class='vc-alert-ok'>FIFO stock deducted and OTC bill ready.</div>";
         }
     }

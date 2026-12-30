@@ -51,17 +51,28 @@ namespace VetsCall.Web.Pages.Billing
 
         protected void btnAddLine_Click(object sender, EventArgs e)
         {
-            int itemId = Convert.ToInt32(ddlItem.SelectedValue);
-            decimal qty = decimal.TryParse(txtQty.Text, out decimal q) && q > 0 ? q : 1m;
+            int itemId;
+            if (!int.TryParse(ddlItem.SelectedValue, out itemId) || itemId <= 0)
+            {
+                litStatus.Text = "<div class='vc-alert-err'>No item selected. Please add items in Goods &amp; Services Master (or run seed script 10) first.</div>";
+                return;
+            }
+            decimal q;
+            decimal qty = decimal.TryParse(txtQty.Text, out q) && q > 0 ? q : 1m;
             DataTable dt = SqlHelper.ExecuteDataTable("SELECT * FROM dbo.GoodsServices WHERE ItemID=@ID",
                 CommandType.Text, new SqlParameter("@ID", itemId));
-            if (dt.Rows.Count == 0) return;
+            if (dt.Rows.Count == 0)
+            {
+                litStatus.Text = "<div class='vc-alert-err'>Selected item was not found.</div>";
+                return;
+            }
 
             var r = dt.Rows[0];
             decimal unit = Convert.ToDecimal(r["UnitFee"]);
             decimal fee = Convert.ToDecimal(r["ServiceFee"]);
             PlanCart.Rows.Add(itemId, r["ItemName"], r["ItemType"], r["HsnSacCode"], qty, unit, fee,
                 Convert.ToDecimal(r["GstRatePct"]), Convert.ToBoolean(r["IsInventoryTracked"]), (qty * unit) + fee);
+            litStatus.Text = string.Empty;
             BindGrid();
         }
 
