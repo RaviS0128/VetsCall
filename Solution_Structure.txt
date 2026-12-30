@@ -1,0 +1,38 @@
+﻿VetsCall.Solution/
+├── VetsCall.Database/                          (7 MS SQL Server Scripts — VetsCallDB)
+│   ├── 01_Master_Config_RBAC.sql
+│   ├── 02_Client_Patient_EMR_SOAP.sql
+│   ├── 03_Appointments_Rota_WaitingList.sql
+│   ├── 04_Billing_GST_PlanBuilder_Payments.sql
+│   ├── 05_Inventory_CW_FIFO_IPD.sql
+│   ├── 06_StoredProcedures_GST_FIFO.sql
+│   └── 07_Referrals_Charts_Membership_Flow.sql
+│
+├── VetsCall.DAL/
+│   └── SqlHelper.cs
+│
+├── VetsCall.BAL/
+│   ├── SecurityHelper.cs
+│   ├── GstInvoiceService.cs                    (Complete SAC/HSN Split + MRP Reverse Tax + FIFO)
+│   └── FormularyCalculator.cs                  (ADP Safe Dosage Engine)
+│
+└── VetsCall.Web/                               (ASP.NET WebForms .NET Framework 4.8)
+    ├── Web.config
+    ├── Content/vetscall.css                    (Complete UI styling matching Live Preview)
+    ├── Site.Master & Site.Master.cs            (Topbar, Clinic Switcher, Left Nav, 4-Row Banner)
+    ├── Login.aspx & Login.aspx.cs              (Unified Staff + Client Portal Login)
+    ├── Controls/BaseSecurePage.cs              (FormsAuth + ActiveClinic + RBAC + ViewStateUserKey)
+    └── Pages/
+        ├── Home/MessageBoard.aspx & .cs        (Screen 1 — Message Board)
+        ├── Clients/ClientRegister.aspx & .cs   (Screen 2 — Add Client)
+        ├── Clients/PatientRegister.aspx & .cs  (Screen 3 — Add Patient)
+        ├── EMR/MedicalRecordTimeline.aspx & .cs (Screen 4 — EMR Timeline)
+        ├── EMR/ExamCharts.aspx & .cs           (Screen 4B — Eye / Body / Dental Canvas)
+        ├── Billing/PlanBuilder.aspx & .cs      (Screen 5 — Plan Builder + GST Split)
+        ├── Billing/OpenInvoicesPayments.aspx & .cs (Screen 5B — Open Invoices & Credits)
+        ├── Appointments/AppointmentView.aspx & .cs (Screen 6 — 10-Min Appointments)
+        ├── Admissions/Whiteboard.aspx & .cs    (Screen 7 — IPD Whiteboard)
+        ├── Admissions/InPatientForm.aspx & .cs (Screen 8 — 30-Min Flow Sheet)
+        ├── Referrals/ReferralHospital.aspx & .cs (Screen 9 — Referral Hospital)
+        ├── Admin/ConfigureRoles.aspx & .cs     (Screen 10 — Configure Roles)
+        └── Dashboard/ExecutiveDashboard.aspx & .cs (Screen 11 — KPI Dashboard)

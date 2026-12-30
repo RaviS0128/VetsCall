@@ -1,0 +1,824 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7A1C4E91-2B3F-4D88-9E12-6F0B4A1D2003}</ProjectGuid>
+    <ProjectTypeGuids>{349C5851-65DF-11DA-9384-00065B846F21};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>VetsCall.Web</RootNamespace>
+    <AssemblyName>VetsCall.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44312</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
+    <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
+    <IISExpressUseClassicPipelineMode />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\vetscall.css" />
+    <Content Include="Web.config" />
+    <Content Include="Site.Master" />
+    <Content Include="Login.aspx" />
+    <Content Include="Pages\Home\MessageBoard.aspx" />
+    <Content Include="Pages\Clients\ClientRegister.aspx" />
+    <Content Include="Pages\Clients\PatientRegister.aspx" />
+    <Content Include="Pages\EMR\MedicalRecordTimeline.aspx" />
+    <Content Include="Pages\EMR\ExamCharts.aspx" />
+    <Content Include="Pages\Billing\PlanBuilder.aspx" />
+    <Content Include="Pages\Billing\OpenInvoicesPayments.aspx" />
+    <Content Include="Pages\Appointments\AppointmentView.aspx" />
+    <Content Include="Pages\Admissions\Whiteboard.aspx" />
+    <Content Include="Pages\Admissions\InPatientForm.aspx" />
+    <Content Include="Pages\Referrals\ReferralHospital.aspx" />
+    <Content Include="Pages\Admin\ConfigureRoles.aspx" />
+    <Content Include="Pages\Dashboard\ExecutiveDashboard.aspx" />
+    <Content Include="Pages\Clients\QuickRegister.aspx" />
+    <Content Include="Pages\Clients\GlobalSearch.aspx" />
+    <Content Include="Controls\ClientHeaderRow.ascx" />
+    <Content Include="Controls\PatientHeaderRow.ascx" />
+    <Content Include="Pages\Dashboard\ClientPatientDashboard.aspx" />
+    <Content Include="Pages\Appointments\Scheduler.aspx" />
+    <Content Include="Pages\Appointments\RotaSchedule.aspx" />
+    <Content Include="Pages\Appointments\PortalRequests.aspx" />
+    <Content Include="Handlers\WaitingListHandler.ashx" />
+    <Content Include="Pages\Appointments\WaitingList.aspx" />
+    <Content Include="Pages\Appointments\WaitingListTV.aspx" />
+    <Content Include="Pages\Admin\RolesAndPermissions.aspx" />
+    <Content Include="Pages\Admin\StaffManagement.aspx" />
+    <Content Include="Pages\Admin\UserClinicMapping.aspx" />
+    <Content Include="Pages\EMR\MedicalRecordFolder.aspx" />
+    <Content Include="Pages\EMR\SoapEditor.aspx" />
+    <Content Include="Pages\EMR\DynamicFormTemplates.aspx" />
+    <Content Include="Pages\EMR\ConsentSignature.aspx" />
+    <Content Include="Pages\EMR\PrintRxLabel.aspx" />
+    <Content Include="Pages\Billing\GoodsServicesMaster.aspx" />
+    <Content Include="Pages\Billing\CartStaging.aspx" />
+    <Content Include="Pages\Billing\InvoiceCheckout.aspx" />
+    <Content Include="Pages\Billing\PrintInvoice.aspx" />
+    <Content Include="Pages\Billing\GstSettings.aspx" />
+    <Content Include="Pages\Billing\PrintGstInvoice.aspx" />
+    <Content Include="Pages\Reports\GstrExport.aspx" />
+    <Content Include="Pages\Clinical\FormularyMaster.aspx" />
+    <Content Include="Handlers\UploaderApi.ashx" />
+    <Content Include="Pages\Labs\PendingLabsQueue.aspx" />
+    <Content Include="Pages\Labs\LabTemplateBuilder.aspx" />
+    <Content Include="Pages\Labs\OperativeReport.aspx" />
+    <Content Include="Pages\Labs\AnesthesiaReport.aspx" />
+    <Content Include="Pages\Comm\MessageBoard.aspx" />
+    <Content Include="Pages\Comm\CallMemoModal.ascx" />
+    <Content Include="Pages\Billing\OtcPos.aspx" />
+    <Content Include="Pages\Clinical\VaccineCertificates.aspx" />
+    <Content Include="Pages\Compliance\ReminderTracker.aspx" />
+    <Content Include="Pages\Compliance\SearchLists.aspx" />
+    <Content Include="Pages\Admin\ClinicParameters.aspx" />
+    <Content Include="Pages\Admin\EmailTemplates.aspx" />
+    <Content Include="Pages\Admin\SmsTemplates.aspx" />
+    <Content Include="Pages\Admin\PatientMasters.aspx" />
+    <Content Include="Pages\Finance\DepositReconciliation.aspx" />
+    <Content Include="Pages\Finance\OutstandingBalances.aspx" />
+    <Content Include="Pages\Finance\CreditDebitNotes.aspx" />
+    <Content Include="Pages\Inventory\StockMaster.aspx" />
+    <Content Include="Pages\Inventory\AutoPurchaseList.aspx" />
+    <Content Include="Pages\Inventory\PurchaseOrders.aspx" />
+    <Content Include="Pages\Inventory\GrnReceiving.aspx" />
+    <Content Include="Pages\Inventory\ShrinkAndExpiry.aspx" />
+    <Content Include="Pages\Inventory\ControlledDrugLog.aspx" />
+    <Content Include="Pages\Warehouse\CwDispatchQueue.aspx" />
+    <Content Include="Pages\Warehouse\TransferRequests.aspx" />
+    <Content Include="Pages\Warehouse\TransferOrders.aspx" />
+    <Content Include="Pages\Warehouse\CwBudgeting.aspx" />
+    <Content Include="Pages\Admissions\CageMap.aspx" />
+    <Content Include="Pages\Admissions\AdmissionForm.aspx" />
+    <Content Include="Pages\Admissions\InpatientFlowSheet.aspx" />
+    <Content Include="Pages\Admissions\ElectronicWhiteboardTV.aspx" />
+    <Content Include="Pages\Billing\MembershipCards.aspx" />
+    <Content Include="Pages\Billing\AnnualPackages.aspx" />
+    <Content Include="Controls\PortalMaster.master" />
+    <Content Include="Portal\MyPets.aspx" />
+    <Content Include="Portal\BookAppointment.aspx" />
+    <Content Include="Portal\MyInvoices.aspx" />
+    <Content Include="Portal\PreVisitHistory.aspx" />
+    <Content Include="Pages\Reports\ReportCatalog.aspx" />
+    <Content Include="Pages\Reports\ReportViewerHost.aspx" />
+    <Content Include="Pages\Wizards\ClinicalWorkflowWizard.aspx" />
+    <Content Include="Pages\EMR\EmrLibrarySearch.aspx" />
+    <Content Include="Pages\Comm\GatewaySettings.aspx" />
+    <Content Include="Pages\Comm\MessageQueue.aspx" />
+    <Content Include="Pages\Appointments\VideoConsults.aspx" />
+    <Content Include="Pages\Finance\AccountingSync.aspx" />
+    <Content Include="Pages\SaaS\AdminLogin.aspx" />
+    <Content Include="Pages\SaaS\TenantSignup.aspx" />
+    <Content Include="Pages\SaaS\SuperAdminConsole.aspx" />
+    <Content Include="Pages\SaaS\MySubscription.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\BaseSecurePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Home\MessageBoard.aspx.cs">
+      <DependentUpon>MessageBoard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Clients\ClientRegister.aspx.cs">
+      <DependentUpon>ClientRegister.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Clients\PatientRegister.aspx.cs">
+      <DependentUpon>PatientRegister.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EMR\MedicalRecordTimeline.aspx.cs">
+      <DependentUpon>MedicalRecordTimeline.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EMR\ExamCharts.aspx.cs">
+      <DependentUpon>ExamCharts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\PlanBuilder.aspx.cs">
+      <DependentUpon>PlanBuilder.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\OpenInvoicesPayments.aspx.cs">
+      <DependentUpon>OpenInvoicesPayments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointments\AppointmentView.aspx.cs">
+      <DependentUpon>AppointmentView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admissions\Whiteboard.aspx.cs">
+      <DependentUpon>Whiteboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admissions\InPatientForm.aspx.cs">
+      <DependentUpon>InPatientForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Referrals\ReferralHospital.aspx.cs">
+      <DependentUpon>ReferralHospital.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\ConfigureRoles.aspx.cs">
+      <DependentUpon>ConfigureRoles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Dashboard\ExecutiveDashboard.aspx.cs">
+      <DependentUpon>ExecutiveDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Clients\QuickRegister.aspx.cs">
+      <DependentUpon>QuickRegister.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Clients\GlobalSearch.aspx.cs">
+      <DependentUpon>GlobalSearch.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\ClientHeaderRow.ascx.cs">
+      <DependentUpon>ClientHeaderRow.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\PatientHeaderRow.ascx.cs">
+      <DependentUpon>PatientHeaderRow.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Dashboard\ClientPatientDashboard.aspx.cs">
+      <DependentUpon>ClientPatientDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointments\Scheduler.aspx.cs">
+      <DependentUpon>Scheduler.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointments\RotaSchedule.aspx.cs">
+      <DependentUpon>RotaSchedule.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointments\PortalRequests.aspx.cs">
+      <DependentUpon>PortalRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointments\WaitingList.aspx.cs">
+      <DependentUpon>WaitingList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointments\WaitingListTV.aspx.cs">
+      <DependentUpon>WaitingListTV.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\RolesAndPermissions.aspx.cs">
+      <DependentUpon>RolesAndPermissions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\StaffManagement.aspx.cs">
+      <DependentUpon>StaffManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\UserClinicMapping.aspx.cs">
+      <DependentUpon>UserClinicMapping.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EMR\MedicalRecordFolder.aspx.cs">
+      <DependentUpon>MedicalRecordFolder.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EMR\SoapEditor.aspx.cs">
+      <DependentUpon>SoapEditor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EMR\DynamicFormTemplates.aspx.cs">
+      <DependentUpon>DynamicFormTemplates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EMR\ConsentSignature.aspx.cs">
+      <DependentUpon>ConsentSignature.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EMR\PrintRxLabel.aspx.cs">
+      <DependentUpon>PrintRxLabel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\GoodsServicesMaster.aspx.cs">
+      <DependentUpon>GoodsServicesMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\CartStaging.aspx.cs">
+      <DependentUpon>CartStaging.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\InvoiceCheckout.aspx.cs">
+      <DependentUpon>InvoiceCheckout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\PrintInvoice.aspx.cs">
+      <DependentUpon>PrintInvoice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\GstSettings.aspx.cs">
+      <DependentUpon>GstSettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\PrintGstInvoice.aspx.cs">
+      <DependentUpon>PrintGstInvoice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Reports\GstrExport.aspx.cs">
+      <DependentUpon>GstrExport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Clinical\FormularyMaster.aspx.cs">
+      <DependentUpon>FormularyMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Labs\PendingLabsQueue.aspx.cs">
+      <DependentUpon>PendingLabsQueue.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Labs\LabTemplateBuilder.aspx.cs">
+      <DependentUpon>LabTemplateBuilder.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Labs\OperativeReport.aspx.cs">
+      <DependentUpon>OperativeReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Labs\AnesthesiaReport.aspx.cs">
+      <DependentUpon>AnesthesiaReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comm\MessageBoard.aspx.cs">
+      <DependentUpon>MessageBoard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comm\CallMemoModal.ascx.cs">
+      <DependentUpon>CallMemoModal.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\OtcPos.aspx.cs">
+      <DependentUpon>OtcPos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Clinical\VaccineCertificates.aspx.cs">
+      <DependentUpon>VaccineCertificates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Compliance\ReminderTracker.aspx.cs">
+      <DependentUpon>ReminderTracker.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Compliance\SearchLists.aspx.cs">
+      <DependentUpon>SearchLists.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\ClinicParameters.aspx.cs">
+      <DependentUpon>ClinicParameters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\EmailTemplates.aspx.cs">
+      <DependentUpon>EmailTemplates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\SmsTemplates.aspx.cs">
+      <DependentUpon>SmsTemplates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\PatientMasters.aspx.cs">
+      <DependentUpon>PatientMasters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Finance\DepositReconciliation.aspx.cs">
+      <DependentUpon>DepositReconciliation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Finance\OutstandingBalances.aspx.cs">
+      <DependentUpon>OutstandingBalances.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Finance\CreditDebitNotes.aspx.cs">
+      <DependentUpon>CreditDebitNotes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Inventory\StockMaster.aspx.cs">
+      <DependentUpon>StockMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Inventory\AutoPurchaseList.aspx.cs">
+      <DependentUpon>AutoPurchaseList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Inventory\PurchaseOrders.aspx.cs">
+      <DependentUpon>PurchaseOrders.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Inventory\GrnReceiving.aspx.cs">
+      <DependentUpon>GrnReceiving.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Inventory\ShrinkAndExpiry.aspx.cs">
+      <DependentUpon>ShrinkAndExpiry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Inventory\ControlledDrugLog.aspx.cs">
+      <DependentUpon>ControlledDrugLog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Warehouse\CwDispatchQueue.aspx.cs">
+      <DependentUpon>CwDispatchQueue.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Warehouse\TransferRequests.aspx.cs">
+      <DependentUpon>TransferRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Warehouse\TransferOrders.aspx.cs">
+      <DependentUpon>TransferOrders.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Warehouse\CwBudgeting.aspx.cs">
+      <DependentUpon>CwBudgeting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admissions\CageMap.aspx.cs">
+      <DependentUpon>CageMap.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admissions\AdmissionForm.aspx.cs">
+      <DependentUpon>AdmissionForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admissions\InpatientFlowSheet.aspx.cs">
+      <DependentUpon>InpatientFlowSheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admissions\ElectronicWhiteboardTV.aspx.cs">
+      <DependentUpon>ElectronicWhiteboardTV.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\MembershipCards.aspx.cs">
+      <DependentUpon>MembershipCards.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Billing\AnnualPackages.aspx.cs">
+      <DependentUpon>AnnualPackages.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\PortalMaster.master.cs">
+      <DependentUpon>PortalMaster.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portal\MyPets.aspx.cs">
+      <DependentUpon>MyPets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portal\BookAppointment.aspx.cs">
+      <DependentUpon>BookAppointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portal\MyInvoices.aspx.cs">
+      <DependentUpon>MyInvoices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Portal\PreVisitHistory.aspx.cs">
+      <DependentUpon>PreVisitHistory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Reports\ReportCatalog.aspx.cs">
+      <DependentUpon>ReportCatalog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Reports\ReportViewerHost.aspx.cs">
+      <DependentUpon>ReportViewerHost.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Wizards\ClinicalWorkflowWizard.aspx.cs">
+      <DependentUpon>ClinicalWorkflowWizard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EMR\EmrLibrarySearch.aspx.cs">
+      <DependentUpon>EmrLibrarySearch.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comm\GatewaySettings.aspx.cs">
+      <DependentUpon>GatewaySettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comm\MessageQueue.aspx.cs">
+      <DependentUpon>MessageQueue.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Appointments\VideoConsults.aspx.cs">
+      <DependentUpon>VideoConsults.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Finance\AccountingSync.aspx.cs">
+      <DependentUpon>AccountingSync.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\SaaS\AdminLogin.aspx.cs">
+      <DependentUpon>AdminLogin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\SaaS\TenantSignup.aspx.cs">
+      <DependentUpon>TenantSignup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\SaaS\SuperAdminConsole.aspx.cs">
+      <DependentUpon>SuperAdminConsole.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\SaaS\MySubscription.aspx.cs">
+      <DependentUpon>MySubscription.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Home\MessageBoard.aspx.designer.cs">
+      <DependentUpon>MessageBoard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Clients\ClientRegister.aspx.designer.cs">
+      <DependentUpon>ClientRegister.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Clients\PatientRegister.aspx.designer.cs">
+      <DependentUpon>PatientRegister.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EMR\MedicalRecordTimeline.aspx.designer.cs">
+      <DependentUpon>MedicalRecordTimeline.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EMR\ExamCharts.aspx.designer.cs">
+      <DependentUpon>ExamCharts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\PlanBuilder.aspx.designer.cs">
+      <DependentUpon>PlanBuilder.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\OpenInvoicesPayments.aspx.designer.cs">
+      <DependentUpon>OpenInvoicesPayments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointments\AppointmentView.aspx.designer.cs">
+      <DependentUpon>AppointmentView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admissions\Whiteboard.aspx.designer.cs">
+      <DependentUpon>Whiteboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admissions\InPatientForm.aspx.designer.cs">
+      <DependentUpon>InPatientForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Referrals\ReferralHospital.aspx.designer.cs">
+      <DependentUpon>ReferralHospital.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\ConfigureRoles.aspx.designer.cs">
+      <DependentUpon>ConfigureRoles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Dashboard\ExecutiveDashboard.aspx.designer.cs">
+      <DependentUpon>ExecutiveDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Clients\QuickRegister.aspx.designer.cs">
+      <DependentUpon>QuickRegister.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Clients\GlobalSearch.aspx.designer.cs">
+      <DependentUpon>GlobalSearch.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ClientHeaderRow.ascx.designer.cs">
+      <DependentUpon>ClientHeaderRow.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PatientHeaderRow.ascx.designer.cs">
+      <DependentUpon>PatientHeaderRow.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Dashboard\ClientPatientDashboard.aspx.designer.cs">
+      <DependentUpon>ClientPatientDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointments\Scheduler.aspx.designer.cs">
+      <DependentUpon>Scheduler.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointments\RotaSchedule.aspx.designer.cs">
+      <DependentUpon>RotaSchedule.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointments\PortalRequests.aspx.designer.cs">
+      <DependentUpon>PortalRequests.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointments\WaitingList.aspx.designer.cs">
+      <DependentUpon>WaitingList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointments\WaitingListTV.aspx.designer.cs">
+      <DependentUpon>WaitingListTV.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\RolesAndPermissions.aspx.designer.cs">
+      <DependentUpon>RolesAndPermissions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\StaffManagement.aspx.designer.cs">
+      <DependentUpon>StaffManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\UserClinicMapping.aspx.designer.cs">
+      <DependentUpon>UserClinicMapping.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EMR\MedicalRecordFolder.aspx.designer.cs">
+      <DependentUpon>MedicalRecordFolder.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EMR\SoapEditor.aspx.designer.cs">
+      <DependentUpon>SoapEditor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EMR\DynamicFormTemplates.aspx.designer.cs">
+      <DependentUpon>DynamicFormTemplates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EMR\ConsentSignature.aspx.designer.cs">
+      <DependentUpon>ConsentSignature.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EMR\PrintRxLabel.aspx.designer.cs">
+      <DependentUpon>PrintRxLabel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\GoodsServicesMaster.aspx.designer.cs">
+      <DependentUpon>GoodsServicesMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\CartStaging.aspx.designer.cs">
+      <DependentUpon>CartStaging.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\InvoiceCheckout.aspx.designer.cs">
+      <DependentUpon>InvoiceCheckout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\PrintInvoice.aspx.designer.cs">
+      <DependentUpon>PrintInvoice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\GstSettings.aspx.designer.cs">
+      <DependentUpon>GstSettings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\PrintGstInvoice.aspx.designer.cs">
+      <DependentUpon>PrintGstInvoice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Reports\GstrExport.aspx.designer.cs">
+      <DependentUpon>GstrExport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Clinical\FormularyMaster.aspx.designer.cs">
+      <DependentUpon>FormularyMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Labs\PendingLabsQueue.aspx.designer.cs">
+      <DependentUpon>PendingLabsQueue.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Labs\LabTemplateBuilder.aspx.designer.cs">
+      <DependentUpon>LabTemplateBuilder.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Labs\OperativeReport.aspx.designer.cs">
+      <DependentUpon>OperativeReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Labs\AnesthesiaReport.aspx.designer.cs">
+      <DependentUpon>AnesthesiaReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comm\MessageBoard.aspx.designer.cs">
+      <DependentUpon>MessageBoard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comm\CallMemoModal.ascx.designer.cs">
+      <DependentUpon>CallMemoModal.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\OtcPos.aspx.designer.cs">
+      <DependentUpon>OtcPos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Clinical\VaccineCertificates.aspx.designer.cs">
+      <DependentUpon>VaccineCertificates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Compliance\ReminderTracker.aspx.designer.cs">
+      <DependentUpon>ReminderTracker.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Compliance\SearchLists.aspx.designer.cs">
+      <DependentUpon>SearchLists.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\ClinicParameters.aspx.designer.cs">
+      <DependentUpon>ClinicParameters.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\EmailTemplates.aspx.designer.cs">
+      <DependentUpon>EmailTemplates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\SmsTemplates.aspx.designer.cs">
+      <DependentUpon>SmsTemplates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\PatientMasters.aspx.designer.cs">
+      <DependentUpon>PatientMasters.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Finance\DepositReconciliation.aspx.designer.cs">
+      <DependentUpon>DepositReconciliation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Finance\OutstandingBalances.aspx.designer.cs">
+      <DependentUpon>OutstandingBalances.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Finance\CreditDebitNotes.aspx.designer.cs">
+      <DependentUpon>CreditDebitNotes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Inventory\StockMaster.aspx.designer.cs">
+      <DependentUpon>StockMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Inventory\AutoPurchaseList.aspx.designer.cs">
+      <DependentUpon>AutoPurchaseList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Inventory\PurchaseOrders.aspx.designer.cs">
+      <DependentUpon>PurchaseOrders.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Inventory\GrnReceiving.aspx.designer.cs">
+      <DependentUpon>GrnReceiving.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Inventory\ShrinkAndExpiry.aspx.designer.cs">
+      <DependentUpon>ShrinkAndExpiry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Inventory\ControlledDrugLog.aspx.designer.cs">
+      <DependentUpon>ControlledDrugLog.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Warehouse\CwDispatchQueue.aspx.designer.cs">
+      <DependentUpon>CwDispatchQueue.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Warehouse\TransferRequests.aspx.designer.cs">
+      <DependentUpon>TransferRequests.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Warehouse\TransferOrders.aspx.designer.cs">
+      <DependentUpon>TransferOrders.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Warehouse\CwBudgeting.aspx.designer.cs">
+      <DependentUpon>CwBudgeting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admissions\CageMap.aspx.designer.cs">
+      <DependentUpon>CageMap.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admissions\AdmissionForm.aspx.designer.cs">
+      <DependentUpon>AdmissionForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admissions\InpatientFlowSheet.aspx.designer.cs">
+      <DependentUpon>InpatientFlowSheet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admissions\ElectronicWhiteboardTV.aspx.designer.cs">
+      <DependentUpon>ElectronicWhiteboardTV.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\MembershipCards.aspx.designer.cs">
+      <DependentUpon>MembershipCards.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\AnnualPackages.aspx.designer.cs">
+      <DependentUpon>AnnualPackages.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PortalMaster.master.designer.cs">
+      <DependentUpon>PortalMaster.master</DependentUpon>
+    </Compile>
+    <Compile Include="Portal\MyPets.aspx.designer.cs">
+      <DependentUpon>MyPets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portal\BookAppointment.aspx.designer.cs">
+      <DependentUpon>BookAppointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portal\MyInvoices.aspx.designer.cs">
+      <DependentUpon>MyInvoices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Portal\PreVisitHistory.aspx.designer.cs">
+      <DependentUpon>PreVisitHistory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Reports\ReportCatalog.aspx.designer.cs">
+      <DependentUpon>ReportCatalog.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Reports\ReportViewerHost.aspx.designer.cs">
+      <DependentUpon>ReportViewerHost.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Wizards\ClinicalWorkflowWizard.aspx.designer.cs">
+      <DependentUpon>ClinicalWorkflowWizard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EMR\EmrLibrarySearch.aspx.designer.cs">
+      <DependentUpon>EmrLibrarySearch.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comm\GatewaySettings.aspx.designer.cs">
+      <DependentUpon>GatewaySettings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comm\MessageQueue.aspx.designer.cs">
+      <DependentUpon>MessageQueue.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointments\VideoConsults.aspx.designer.cs">
+      <DependentUpon>VideoConsults.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Finance\AccountingSync.aspx.designer.cs">
+      <DependentUpon>AccountingSync.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SaaS\AdminLogin.aspx.designer.cs">
+      <DependentUpon>AdminLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SaaS\TenantSignup.aspx.designer.cs">
+      <DependentUpon>TenantSignup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SaaS\SuperAdminConsole.aspx.designer.cs">
+      <DependentUpon>SuperAdminConsole.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SaaS\MySubscription.aspx.designer.cs">
+      <DependentUpon>MySubscription.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VetsCall.DAL\VetsCall.DAL.csproj">
+      <Project>{7A1C4E91-2B3F-4D88-9E12-6F0B4A1D2001}</Project>
+      <Name>VetsCall.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VetsCall.BAL\VetsCall.BAL.csproj">
+      <Project>{7A1C4E91-2B3F-4D88-9E12-6F0B4A1D2002}</Project>
+      <Name>VetsCall.BAL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">17.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349C5851-65DF-11DA-9384-00065B846F21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50480</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:50480/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

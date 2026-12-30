@@ -1,0 +1,77 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="VetsCall.Web.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Vets Call — Veterinary Practice Management</title>
+    <link href="~/Content/vetscall.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+<form id="form1" runat="server">
+    <asp:ScriptManager ID="smGlobal" runat="server" EnablePageMethods="true" />
+
+    <header class="vc-topbar">
+        <a href="~/Pages/Home/MessageBoard.aspx" runat="server" class="vc-brand" style="display:flex;align-items:center;gap:8px;">
+            <asp:Image ID="imgTenantLogo" runat="server" Visible="false" style="height:30px;width:auto;max-width:64px;object-fit:contain;border-radius:4px;" />
+            <asp:Literal ID="litTenantBadge" runat="server" Text="Vets Call" />
+        </a>
+        <asp:DropDownList ID="ddlActiveClinic" runat="server" CssClass="vc-select" Width="220" AutoPostBack="true" OnSelectedIndexChanged="ddlActiveClinic_Changed" />
+        <div class="vc-search">
+            <asp:TextBox ID="txtGlobalSearch" runat="server" placeholder="Search Client / Patient / Phone / Case #" />
+            <asp:Button ID="btnGlobalSearch" runat="server" Text="Search" CssClass="btn-primary" OnClick="btnGlobalSearch_Click" />
+        </div>
+        <div class="vc-user-zone">
+            <asp:Literal ID="litServerTime" runat="server" />
+            <asp:Literal ID="litCurrentUser" runat="server" />
+            <asp:LinkButton ID="lnkLogout" runat="server" Text="Logout" OnClick="lnkLogout_Click" />
+        </div>
+    </header>
+
+    <div class="vc-shell">
+        <aside class="vc-sidebar">
+            <a href="~/Pages/Home/MessageBoard.aspx" runat="server">Message Board</a>
+            <a href="~/Pages/Clients/ClientRegister.aspx" runat="server">Add Client</a>
+            <a href="~/Pages/Clients/PatientRegister.aspx" runat="server">Add Patient</a>
+            <a href="~/Pages/EMR/MedicalRecordTimeline.aspx" runat="server">EMR Timeline</a>
+            <a href="~/Pages/EMR/ExamCharts.aspx" runat="server">Eye / Body / Dental Charts</a>
+               <a href="~/Pages/Billing/GoodsServicesMaster.aspx" runat="server">Goods &amp; Services Master</a>
+            <a href="~/Pages/Billing/PlanBuilder.aspx" runat="server">Plan Builder (GST)</a>
+            <a href="~/Pages/Billing/OpenInvoicesPayments.aspx" runat="server">Open Invoices &amp; Credits</a>
+            <a href="~/Pages/Appointments/AppointmentView.aspx" runat="server">Appointments</a>
+            <a href="~/Pages/Appointments/VideoConsults.aspx" runat="server">Zoom Video Consults</a>
+            <a href="~/Pages/Comm/MessageQueue.aspx" runat="server">Outbound Msg Queue</a>
+            <a href="~/Pages/Comm/GatewaySettings.aspx" runat="server">API Gateways Setup</a>
+            <a href="~/Pages/Finance/AccountingSync.aspx" runat="server">Tally / QuickBooks Sync</a>
+            <a href="~/Pages/Admissions/Whiteboard.aspx" runat="server">IPD Whiteboard</a>
+            <a href="~/Pages/Admissions/InPatientForm.aspx" runat="server">In-Patient Form (30m)</a>
+            <a href="~/Pages/Referrals/ReferralHospital.aspx" runat="server">Referral Hospital</a>
+            <a href="~/Pages/Admin/ConfigureRoles.aspx" runat="server">Configure Roles</a>
+            <a href="~/Pages/SaaS/MySubscription.aspx" runat="server">My Subscription &amp; Branches</a>
+<%--            <asp:HyperLink ID="lnkSaasAdmin" runat="server" NavigateUrl="~/Pages/SaaS/SuperAdminConsole.aspx" Visible="false" Text="SaaS Platform Admin" />--%>
+            <a href="~/Pages/Dashboard/ExecutiveDashboard.aspx" runat="server">KPI Dashboard</a>
+        </aside>
+
+        <main class="vc-main">
+            <asp:Panel ID="pnlActiveBanner" runat="server" CssClass="vc-banner" Visible="false">
+                <div class="vc-banner-row">
+                    <div><asp:Literal ID="litBannerClient" runat="server" /></div>
+                    <div class="num">Accounting Due: <asp:Literal ID="litBannerBalance" runat="server" /></div>
+                </div>
+                <div class="vc-banner-row">
+                    <div><asp:Literal ID="litBannerPatient" runat="server" /></div>
+                    <div>
+                        <a href="~/Pages/EMR/MedicalRecordTimeline.aspx" runat="server">EMR</a> ·
+                        <a href="~/Pages/EMR/ExamCharts.aspx" runat="server">Charts</a> ·
+                        <a href="~/Pages/Billing/PlanBuilder.aspx" runat="server">Plan Builder</a> ·
+                        <a href="~/Pages/Referrals/ReferralHospital.aspx" runat="server">Share EMR</a>
+                    </div>
+                </div>
+            </asp:Panel>
+
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </div>
+</form>
+</body>
+</html>

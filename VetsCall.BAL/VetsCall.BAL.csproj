@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7A1C4E91-2B3F-4D88-9E12-6F0B4A1D2002}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>VetsCall.BAL</RootNamespace>
+    <AssemblyName>VetsCall.BAL</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="SecurityHelper.cs" />
+    <Compile Include="GstInvoiceService.cs" />
+    <Compile Include="FormularyCalculator.cs" />
+    <Compile Include="Models\ClientModels.cs" />
+    <Compile Include="ClientService.cs" />
+    <Compile Include="PatientService.cs" />
+    <Compile Include="SearchService.cs" />
+    <Compile Include="DashboardService.cs" />
+    <Compile Include="ClientLedgerService.cs" />
+    <Compile Include="AppointmentService.cs" />
+    <Compile Include="RotaService.cs" />
+    <Compile Include="NotificationService.cs" />
+    <Compile Include="WaitingListService.cs" />
+    <Compile Include="RbacService.cs" />
+    <Compile Include="EmrService.cs" />
+    <Compile Include="VitalsService.cs" />
+    <Compile Include="ConsentPdfService.cs" />
+    <Compile Include="TreatmentPlanService.cs" />
+    <Compile Include="InvoiceService.cs" />
+    <Compile Include="PaymentService.cs" />
+    <Compile Include="Models\GstModels.cs" />
+    <Compile Include="LabReportService.cs" />
+    <Compile Include="Services\IdexxXmlParser.cs" />
+    <Compile Include="CommunicationService.cs" />
+    <Compile Include="EmailService.cs" />
+    <Compile Include="FifoInventoryService.cs" />
+    <Compile Include="OtcPosService.cs" />
+    <Compile Include="VaccineService.cs" />
+    <Compile Include="ComplianceService.cs" />
+    <Compile Include="ConfigService.cs" />
+    <Compile Include="TemplateMergeEngine.cs" />
+    <Compile Include="ReconciliationService.cs" />
+    <Compile Include="InterestJobService.cs" />
+    <Compile Include="PurchaseOrderService.cs" />
+    <Compile Include="GrnService.cs" />
+    <Compile Include="WarehouseService.cs" />
+    <Compile Include="StockTransferService.cs" />
+    <Compile Include="AdmissionService.cs" />
+    <Compile Include="FlowSheetService.cs" />
+    <Compile Include="MembershipService.cs" />
+    <Compile Include="ClientPortalService.cs" />
+    <Compile Include="ReportingService.cs" />
+    <Compile Include="ExecutiveDashboardService.cs" />
+    <Compile Include="MessagingGatewayService.cs" />
+    <Compile Include="ZoomVideoService.cs" />
+    <Compile Include="AccountingSyncService.cs" />
+    <Compile Include="SaaSTenantService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VetsCall.DAL\VetsCall.DAL.csproj">
+      <Project>{7A1C4E91-2B3F-4D88-9E12-6F0B4A1D2001}</Project>
+      <Name>VetsCall.DAL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

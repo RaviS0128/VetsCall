@@ -1,0 +1,3 @@
+﻿<%@ Page Title="Electronic Whiteboard TV" Language="C#" AutoEventWireup="true" CodeBehind="ElectronicWhiteboardTV.aspx.cs" Inherits="VetsCall.Web.Pages.Admissions.ElectronicWhiteboardTV" %>
+<!DOCTYPE html><html><head><meta charset="utf-8" /><title>Vets Call IPD TV</title><link rel="stylesheet" href="/Content/vetscall.css" /><meta http-equiv="refresh" content="30" /></head>
+<body style="padding:20px;"><h1>Vets Call — Electronic IPD Whiteboard</h1><asp:GridView ID="gvTv" runat="server" AutoGenerateColumns="true" CssClass="vc-table" /></body></html>
